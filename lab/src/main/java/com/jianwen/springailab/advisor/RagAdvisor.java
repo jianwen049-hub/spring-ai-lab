@@ -32,7 +32,13 @@ public final class RagAdvisor implements Advisor {
             }
         }
         List<Document> hits = store.similaritySearch(query, topK);
-        if (hits.isEmpty()) return messages;
+        if (hits.isEmpty()) {
+            Message refuse = Message.system("检索结果为空。不要回答业务事实，直接说明知识库没有查到。");
+            List<Message> blocked = new ArrayList<>();
+            blocked.add(refuse);
+            blocked.addAll(messages);
+            return List.copyOf(blocked);
+        }
 
         String ctx = hits.stream()
                 .map(d -> "- [" + d.id() + "] " + d.text())

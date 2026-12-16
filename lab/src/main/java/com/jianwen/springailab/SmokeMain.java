@@ -62,8 +62,13 @@ public final class SmokeMain {
         assertTrue(sse.asBody().contains("event: token"), "sse token");
         assertTrue(sse.asBody().contains("event: done"), "sse done");
 
-        // 5) RAG retrieval non-empty
+        // 5) RAG retrieval non-empty, and an empty search must forbid a free answer
         assertTrue(!store.similaritySearch("退款多久到账", 3).isEmpty(), "rag hits");
+        java.util.List<com.jianwen.springailab.chat.Message> blocked =
+                new RagAdvisor(store, 2).before(
+                        java.util.List.of(com.jianwen.springailab.chat.Message.user("今天月球汇率是多少")),
+                        com.jianwen.springailab.chat.ChatOptions.defaults());
+        assertTrue(blocked.get(0).content().contains("知识库没有查到"), "empty retrieval refuse");
 
         // 6) logging advisor recorded
         assertTrue(!logging.entries().isEmpty(), "logging entries");
