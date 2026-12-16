@@ -4,6 +4,7 @@ import com.jianwen.springailab.advisor.LoggingAdvisor;
 import com.jianwen.springailab.advisor.RagAdvisor;
 import com.jianwen.springailab.advisor.TokenBudgetAdvisor;
 import com.jianwen.springailab.chat.ChatClient;
+import com.jianwen.springailab.eval.EvalGate;
 import com.jianwen.springailab.chat.ChatResponse;
 import com.jianwen.springailab.chat.StubChatModel;
 import com.jianwen.springailab.rag.InMemoryVectorStore;
@@ -66,6 +67,17 @@ public final class SmokeMain {
 
         // 6) logging advisor recorded
         assertTrue(!logging.entries().isEmpty(), "logging entries");
+
+        // 7) prompt/model changes must still pass the fixed set
+        int failed = new EvalGate().failures(EvalGate.refundBaseline(), prompt -> {
+            if (prompt.contains("退款多久")) {
+                return store.similaritySearch(prompt, 1).isEmpty()
+                        ? ""
+                        : store.similaritySearch(prompt, 1).get(0).text();
+            }
+            return client.prompt(prompt).content();
+        });
+        assertTrue(failed == 0, "eval gate failed=" + failed);
 
         System.out.println("smoke_check OK");
     }

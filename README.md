@@ -15,6 +15,8 @@
 
 团队卡在「RestTemplate 硬调 LLM」时，痛点往往不是模型智商，而是：**超时与重试没有契约、Prompt 散落在各个 Service、Tool 没有幂等、流式与结构化输出各写一套**。本仓用可编译的纯 Java stub 把 Spring AI 风格的 ChatClient / Advisor / Tool / VectorStore / SSE 链路跑通，博客按业务现场写清取舍与踩坑。
 
+2026-12 补了一篇：[工具放在哪，以及改提示词之前先过固定问句](./docs/blog/05-tool-boundary-and-eval-gate.md)。有副作用的退款仍留在本进程，用 `IdempotentToolGuard`；固定问句在 `EvalGate`，`SmokeMain` 跑不过就不算这次改动完成。
+
 ## Reading guide (EN)
 
 ```bash

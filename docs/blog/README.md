@@ -8,3 +8,4 @@
 | [02](./02-advisors-tools-structured.md) | Advisor、Tool Calling 与结构化输出 | `advisor/*` · `tool/*` · `structured/*` |
 | [03](./03-rag-vectorstore.md) | VectorStore 抽象 vs 手工拼装 RAG | `rag/*` · `advisor/RagAdvisor.java` |
 | [04](./04-sse-token-idempotent.md) | SSE 流式、Token 预算与支付域 Tool 幂等 | `stream/*` · `TokenBudgetAdvisor` · `IdempotentToolGuard` |
+| [05](./05-tool-boundary-and-eval-gate.md) | 工具放在哪，改提示词前先过固定问句 | `eval/EvalGate.java` · `IdempotentToolGuard` · `SmokeMain` |
