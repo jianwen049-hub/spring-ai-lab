@@ -4,9 +4,9 @@
 
 ## 问题背景
 
-Python 实验场里已经能拦住「没搜到仍作答」。接到 Spring 风格的 `ChatClient` 上又出现一次：问「今天月球汇率是多少」，本地向量库没有这段，接口仍返回一段像制度的话。
+我在 Java 服务里加退款问答。Controller 还是原来的，模型调用放进 `ChatClient`，检索放进 `RagAdvisor`。用知识库里有的问题试，回答能带上「T+1」。换一句库外的话，「今天月球汇率是多少」，接口仍返回一段像制度的说明。
 
-看 `RagAdvisor.before` 的旧实现：`similaritySearch` 结果为空时直接 `return messages`。后面的模型调用和有检索上下文时长得一样。空检索被当成「没有额外系统消息」，不是「禁止回答业务事实」。
+`RagAdvisor.before` 当时的写法：`similaritySearch` 为空就 `return messages`。后面的调用和查到了文档时长得一样。空列表在 Java 里通常表示没有数据，到了模型这里却变成「没有额外约束，可以按常识写」。
 
 ## 为什么会遇到
 
@@ -20,7 +20,7 @@ Spring AI 的 Advisor 管道容易让人觉得「RAG Advisor 加上了，幻觉�
 
 `SmokeMain` 用「今天月球汇率是多少」打这条分支。这句话和种子文档（退款、订单号、风控码、夜间批处理）没有共同词，`InMemoryVectorStore` 的重合分为 0，不进入结果。断言第一条系统消息里有「知识库没有查到」。
 
-这仍然是提示约束，不是 `grounded_answer` 那种把草稿扔掉的硬门。Java 这条链路目前没有在 `after` 里解析引用。硬拦截要等回答生成后再做，和 Python lab 的 `grounding.py` 是同一类规则，还没搬进 `Advisor.after`。文章不把没写的代码说成已经做完。
+这仍然是提示约束。我另用 Python 写了 `grounded_answer`，检索为空或草稿没有来源标记时直接丢掉草稿。那是为了把规则写成能离线断言的函数，方便对照。Java 这条链路还没有在 `Advisor.after` 里做同样的拦截，所以这里不写成已经做完。
 
 ## 接入时另外三件已经在这个仓库里的事
 
