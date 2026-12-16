@@ -13,8 +13,11 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
   <!-- No runtime deps required for smoke. When wiring real Spring AI, add:
-       org.springframework.ai:spring-ai-openai-spring-boot-starter (BOM 1.0.x)
-       and replace StubChatModel. -->
+       org.springframework.ai artifacts.
+       Boot 3.x -> Spring AI 1.1.x
+       Boot 4.x -> Spring AI 2.x
+       Do not put 2.x on a Boot 3 app.
+       Then replace StubChatModel. -->
   <build>
     <sourceDirectory>src/main/java</sourceDirectory>
     <plugins>
