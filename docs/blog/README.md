@@ -11,3 +11,4 @@
 | [05](./05-tool-boundary-and-eval-gate.md) | 工具放在哪，改提示词前先过固定问句 | `eval/EvalGate.java` · `IdempotentToolGuard` · `SmokeMain` |
 | [06](./06-empty-retrieval-on-java-side.md) | 空检索被放过去，模型编退款规则 | `advisor/RagAdvisor.java` · `SmokeMain` |
 | [07](./07-java-stack-choice.md) | 服务已经是 Spring Boot 时怎么选 | `lab/pom.xml` 的版本注释 · `InMemoryVectorStore` |
+| [08](./08-how-i-wired-the-refund-assistant.md) | 从一次 HTTP 调用讲到退款工具、检索和固定问句 | `ChatClient` · `RagAdvisor` · `RefundTool` · `EvalGate` |
