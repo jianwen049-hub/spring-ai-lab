@@ -17,7 +17,7 @@
 
 2026-12 补了一篇：[工具放在哪，以及改提示词之前先过固定问句](./docs/blog/05-tool-boundary-and-eval-gate.md)。有副作用的退款仍留在本进程，用 `IdempotentToolGuard`；固定问句在 `EvalGate`，`SmokeMain` 跑不过就不算这次改动完成。
 
-服务已经是 Spring Boot 时，框架、Boot 版本和向量库怎么选，写在 [第 07 篇](./docs/blog/07-java-stack-choice.md)。这里的代码仍是不依赖 Spring AI 的存根，那篇里写了接到真正工程时分别用哪条版本线。
+服务已经是 Spring Boot 的话，用哪套库、Boot 3 和 Boot 4 怎么配，写在 [第 07 篇](./docs/blog/07-java-stack-choice.md)。这个仓库的代码还是不依赖 Spring AI 的，那篇说的是接到真正工程时怎么选。
 
 ## Reading guide (EN)
 
